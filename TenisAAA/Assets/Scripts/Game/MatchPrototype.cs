@@ -241,8 +241,9 @@ namespace Tenis.Game
             _fps = Mathf.Lerp(_fps, 1f / Mathf.Max(1e-4f, Time.unscaledDeltaTime), 0.05f);
             var api = SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.WebGPU ? "WebGPU"
                     : SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 ? "WebGL2" : SystemInfo.graphicsDeviceType.ToString();
-            var small = new GUIStyle(st) { fontSize = Mathf.Max(10, (int)(fs * 0.6f)) };
-            GUI.color = new Color(1, 1, 1, 0.6f); GUI.Label(new Rect(18, 14 + fs * 3.2f, fs * 14, fs), $"{api} · {_fps:0} fps", small); GUI.color = Color.white;
+            var small = new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(11, (int)(fs * 0.7f)), wordWrap = false, clipping = TextClipping.Overflow };
+            small.normal.textColor = new Color(1, 1, 1, 0.85f);
+            GUI.Label(new Rect(14, 12 + fs * 3.3f, fs * 14, fs * 1.6f), $"{api} · {_fps:0} fps", small);
             if (_mobile)
             {   // phone: only the score, the latest call ("Fora!", "Saque 2"…) and a hint for the swing side
                 var big = new GUIStyle(st) { alignment = TextAnchor.UpperCenter, fontSize = (int)(fs * 1.15f) };

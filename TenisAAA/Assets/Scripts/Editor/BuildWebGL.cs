@@ -29,6 +29,8 @@ public static class BuildWebGL
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
         PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.dataCaching = true;
+        // file names carry a content hash: a new version never mixes with the old one cached by the phone/browser
+        PlayerSettings.WebGL.nameFilesAsHashes = true;
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
         PlayerSettings.WebGL.memorySize = 512;
         PlayerSettings.WebGL.template = "APPLICATION:Default";
