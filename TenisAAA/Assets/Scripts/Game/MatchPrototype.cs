@@ -23,7 +23,7 @@ namespace Tenis.Game
         System.Action<Vec3, AthleteAnimation> _me, _ai;   // rigged Tripo character if present, else the procedural one
         Transform _ballT, _shadowT; LineRenderer _aimLine, _aimEllipse;
         Camera _cam; Material _baseMat;
-        int _msgShown; bool _mobile;
+        int _msgShown; bool _mobile; float _fps = 60;
 
         bool _manual; float _manualDt = -1;
         public MatchEngine Engine => _eng;
@@ -237,6 +237,12 @@ namespace Tenis.Game
             sb.AppendLine($"<b>IA</b>      {s.sets[1]}  {s.games[1]}  {(s.inTiebreak ? s.points[1].ToString() : s.PointText(1))}{(s.server == 1 ? "  •" : "")}");
             GUI.Box(new Rect(10, 10, fs * 14, fs * 3.2f), GUIContent.none);
             GUI.Label(new Rect(18, 14, fs * 14, fs * 3), sb.ToString(), st);
+            // which renderer is running (WebGPU or the WebGL2 fallback) + frame rate
+            _fps = Mathf.Lerp(_fps, 1f / Mathf.Max(1e-4f, Time.unscaledDeltaTime), 0.05f);
+            var api = SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.WebGPU ? "WebGPU"
+                    : SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 ? "WebGL2" : SystemInfo.graphicsDeviceType.ToString();
+            var small = new GUIStyle(st) { fontSize = Mathf.Max(10, (int)(fs * 0.6f)) };
+            GUI.color = new Color(1, 1, 1, 0.6f); GUI.Label(new Rect(18, 14 + fs * 3.2f, fs * 14, fs), $"{api} · {_fps:0} fps", small); GUI.color = Color.white;
             if (_mobile)
             {   // phone: only the score, the latest call ("Fora!", "Saque 2"…) and a hint for the swing side
                 var big = new GUIStyle(st) { alignment = TextAnchor.UpperCenter, fontSize = (int)(fs * 1.15f) };

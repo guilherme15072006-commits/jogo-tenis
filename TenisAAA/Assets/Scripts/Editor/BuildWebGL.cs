@@ -32,6 +32,10 @@ public static class BuildWebGL
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
         PlayerSettings.WebGL.memorySize = 512;
         PlayerSettings.WebGL.template = "APPLICATION:Default";
+        // renderer: WebGPU first (modern GPU API: lower CPU cost per draw, compute), WebGL2 as automatic fallback
+        // for browsers/phones without WebGPU. Unity picks the first API in the list the browser supports.
+        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.WebGL, false);
+        PlayerSettings.SetGraphicsAPIs(BuildTarget.WebGL, new[] { UnityEngine.Rendering.GraphicsDeviceType.WebGPU, UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
         // lighter shadows for phones
         QualitySettings.shadowResolution = ShadowResolution.Medium;
         QualitySettings.shadowCascades = 2;
