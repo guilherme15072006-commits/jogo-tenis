@@ -4,7 +4,7 @@ Jogo de tênis em 3D numa quadra de saibro, com física de bola própria e movim
 
 **Jogar (celular ou PC):** https://guilherme15072006-commits.github.io/jogo-tenis/
 
-O celular pode ficar deitado (melhor) ou em pé. A primeira abertura baixa uns 10 MB.
+No celular o jogo é sempre deitado. A imagem é a mesma do computador. A primeira abertura baixa uns 10 MB.
 
 ## Controles no celular
 - **Polegar esquerdo:** joystick, em qualquer lugar da metade esquerda. Se você soltar, o jogador vai sozinho até a bola.
