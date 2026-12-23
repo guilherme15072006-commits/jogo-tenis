@@ -1,0 +1,9 @@
+{
+  "name": "jogo-tenis-online",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "^4.0.7",
+    "ws": "^8.23.4"
+  }
+}
